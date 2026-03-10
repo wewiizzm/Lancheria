@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Area do ADM | Tendel Bar e Lancheria</title>
+  <meta name="description" content="Painel administrativo para gerenciar o cardapio e o horario de pedidos." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-page">
+  <main class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <img class="logo" src="logo-tendel.png" alt="Logo da Tendel Bar e Lancheria" />
+        <div class="hero-copy">
+          <p class="eyebrow">Painel administrativo</p>
+          <h1>Area do ADM</h1>
+          <p class="hero-text">Gerencie o cardapio, os menus e a disponibilidade dos pedidos online em uma pagina propria.</p>
+        </div>
+      </div>
+
+    </header>
+
+    <section class="modal-card admin-card admin-page-card" aria-labelledby="adminTitle">
+      <section id="adminLoginView">
+        <p class="modal-kicker">Area do ADM</p>
+        <h2 id="adminTitle">Login administrativo</h2>
+
+        <form id="adminLoginForm" class="owner-login">
+          <label class="field">
+            <span>Usuario</span>
+            <input type="text" id="adminUsername" autocomplete="username" required />
+          </label>
+
+          <label class="field">
+            <span>Senha</span>
+            <input type="password" id="adminPassword" autocomplete="current-password" required />
+          </label>
+
+          <button type="submit" class="submit-order">Entrar</button>
+          <a class="owner-toggle admin-login-back" href="index.html">Voltar ao cardapio</a>
+          <p class="owner-error" id="adminLoginError" hidden>Usuario ou senha invalidos.</p>
+        </form>
+      </section>
+
+      <section id="adminControlView" class="owner-panel" hidden>
+        <p class="modal-kicker">Area do ADM</p>
+        <h2>Atendimento</h2>
+        <div class="admin-tabs" role="tablist" aria-label="Menu administrativo">
+          <button
+            type="button"
+            id="adminTabSchedule"
+            class="admin-tab is-active"
+            data-panel="schedule"
+            role="tab"
+            aria-controls="adminSchedulePanel"
+            aria-selected="true"
+          >
+            Pedidos online
+          </button>
+          <button
+            type="button"
+            id="adminTabOrders"
+            class="admin-tab"
+            data-panel="orders"
+            role="tab"
+            aria-controls="adminOrdersPanel"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Pedidos
+          </button>
+          <button
+            type="button"
+            id="adminTabMenu"
+            class="admin-tab"
+            data-panel="menu"
+            role="tab"
+            aria-controls="adminMenuPanel"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Cardapio
+          </button>
+          <button
+            type="button"
+            id="adminCreateCategoryButton"
+            class="admin-tab"
+            data-panel="categories"
+            role="tab"
+            aria-controls="adminCategoriesPanel"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Novo menu
+          </button>
+        </div>
+
+        <div class="admin-tab-content">
+          <section
+            id="adminSchedulePanel"
+            class="admin-panel-section"
+            role="tabpanel"
+            aria-labelledby="adminTabSchedule"
+          >
+            <p class="owner-status" id="ordersControlStatus"></p>
+
+            <div class="admin-actions">
+              <button type="button" id="pauseOnlineOrders" class="owner-toggle">
+                1. Colocar pedidos online em espera
+              </button>
+              <button type="button" id="resumeOnlineOrders" class="owner-toggle">
+                2. Liberar pedidos online
+              </button>
+            </div>
+
+            <section class="admin-schedule" aria-label="Controle por horario">
+              <p class="admin-schedule-note">Horario automatico sempre ativo.</p>
+
+              <div class="admin-time-grid">
+                <label class="field">
+                  <span>Abrir pedidos as</span>
+                  <input type="time" id="ordersOpenTime" value="19:00" />
+                </label>
+
+                <label class="field">
+                  <span>Fechar pedidos as</span>
+                  <input type="time" id="ordersCloseTime" value="23:00" />
+                </label>
+              </div>
+
+              <button type="button" id="saveOrdersSchedule" class="owner-toggle">
+                3. Salvar horario programado
+              </button>
+
+              <p class="owner-status owner-status-soft" id="ordersScheduleStatus"></p>
+            </section>
+          </section>
+
+          <section
+            id="adminOrdersPanel"
+            class="admin-panel-section"
+            role="tabpanel"
+            aria-labelledby="adminTabOrders"
+            hidden
+          >
+            <h3 class="admin-menu-title">Pedidos recebidos pelo WhatsApp</h3>
+            <p class="owner-status" id="adminOrdersStatus">Nenhum pedido recebido ainda.</p>
+            <div id="adminOrdersList" class="admin-orders-list" aria-label="Lista de pedidos"></div>
+          </section>
+
+          <section
+            id="adminCategoriesPanel"
+            class="admin-panel-section"
+            role="tabpanel"
+            aria-labelledby="adminCreateCategoryButton"
+            hidden
+          >
+            <h3 class="admin-menu-title">Menus/categorias: crie novos grupos para organizar o cardapio.</h3>
+
+            <form id="adminAddCategoryForm" class="admin-add-form">
+              <h3>Novo menu/categoria</h3>
+
+              <label class="field">
+                <span>Nome do menu</span>
+                <input type="text" id="adminNewCategoryName" placeholder="Ex.: Chopp" required />
+              </label>
+
+              <div class="admin-editor-actions">
+                <button type="submit" class="owner-toggle">Adicionar menu</button>
+              </div>
+            </form>
+
+            <div id="adminCategoryEditor" class="admin-menu-editor" aria-label="Editor de menus"></div>
+            <p class="owner-status" id="adminCategoryStatus">Crie uma categoria e depois use no cadastro de itens.</p>
+          </section>
+
+          <section
+            id="adminMenuPanel"
+            class="admin-panel-section"
+            role="tabpanel"
+            aria-labelledby="adminTabMenu"
+            hidden
+          >
+            <h3 class="admin-menu-title">Cardapio: criar, editar, remover e ocultar itens.</h3>
+
+            <form id="adminAddMenuForm" class="admin-add-form">
+              <h3>Novo item</h3>
+              <div class="admin-add-grid">
+                <label class="field">
+                  <span>Categoria</span>
+                  <select id="adminNewCategory" required>
+                    <option value="lanches">Lanches</option>
+                    <option value="pratos">Pratos</option>
+                    <option value="bebidas">Bebidas</option>
+                    <option value="sobremesas">Sobremesas</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Preco</span>
+                  <input type="text" id="adminNewPrice" inputmode="decimal" placeholder="Ex.: 29,90" required />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Nome do item</span>
+                <input type="text" id="adminNewTitle" placeholder="Ex.: X-Salada Especial" required />
+              </label>
+
+              <label class="field">
+                <span>Ingredientes</span>
+                <textarea id="adminNewIngredients" rows="3" placeholder="Detalhes completos dos ingredientes." required></textarea>
+              </label>
+
+              <div class="admin-editor-actions">
+                <button type="submit" class="owner-toggle">Adicionar item</button>
+              </div>
+            </form>
+
+            <div id="adminMenuEditor" class="admin-menu-editor" aria-label="Editor do cardapio"></div>
+            <p class="owner-status" id="adminMenuStatus">Selecione um item e salve as alteracoes.</p>
+          </section>
+        </div>
+
+        <p class="owner-status owner-status-soft" id="adminSaveAllStatus" hidden></p>
+        <button type="button" id="adminSaveAll" class="submit-order">Salvar tudo</button>
+        <a class="owner-toggle admin-login-back" href="index.html">Voltar para a pagina do cliente</a>
+        <button type="button" id="adminLogout" class="owner-logout">Sair</button>
+      </section>
+    </section>
+
+    <section class="admin-seed" id="menu" aria-hidden="true">
+      <article
+        class="item"
+        data-category="lanches"
+        data-ingredients="Pao brioche, hamburguer bovino 160g, queijo cheddar, tomate e molho da casa."
+      >
+        <div class="content">
+          <span class="tag">Lanche</span>
+          <h2>X-Burger Artesanal</h2>
+          <p class="item-ingredients">Pao brioche, hamburguer bovino 160g, queijo cheddar, tomate e molho da casa.</p>
+          <div class="price-row">
+            <span class="price">R$ 26,90</span>
+            <button type="button" class="order">Pedir agora</button>
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="item"
+        data-category="lanches"
+        data-ingredients="Pao selado, hamburguer bovino 180g, queijo prato, bacon crocante, cebola caramelizada e molho especial."
+      >
+        <div class="content">
+          <span class="tag">Lanche</span>
+          <h2>X-Bacon Supremo</h2>
+          <p class="item-ingredients">Pao selado, hamburguer bovino 180g, queijo prato, bacon crocante, cebola caramelizada e molho especial.</p>
+          <div class="price-row">
+            <span class="price">R$ 31,90</span>
+            <button type="button" class="order">Pedir agora</button>
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="item"
+        data-category="pratos"
+        data-ingredients="File de frango empanado, molho de tomate artesanal, queijo gratinado, arroz branco e batata frita."
+      >
+        <div class="content">
+          <span class="tag">Prato</span>
+          <h2>Parmegiana de Frango</h2>
+          <p class="item-ingredients">File de frango empanado, molho de tomate artesanal, queijo gratinado, arroz branco e batata frita.</p>
+          <div class="price-row">
+            <span class="price">R$ 42,00</span>
+            <button type="button" class="order">Pedir agora</button>
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="item"
+        data-category="pratos"
+        data-ingredients="Tiras de carne, creme de leite, molho especial, arroz branco e batata palha."
+      >
+        <div class="content">
+          <span class="tag">Prato</span>
+          <h2>Strogonoff de Carne</h2>
+          <p class="item-ingredients">Tiras de carne, creme de leite, molho especial, arroz branco e batata palha.</p>
+          <div class="price-row">
+            <span class="price">R$ 38,50</span>
+            <button type="button" class="order">Pedir agora</button>
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="item"
+        data-category="bebidas"
+        data-ingredients="Fruta natural batida na hora e agua filtrada."
+      >
+        <div class="content">
+          <span class="tag">Bebida</span>
+          <h2>Suco Natural 500ml</h2>
+          <p class="item-ingredients">Fruta natural batida na hora e agua filtrada.</p>
+          <div class="price-row">
+            <span class="price">R$ 11,90</span>
+            <button type="button" class="order">Pedir agora</button>
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="item"
+        data-category="bebidas"
+        data-ingredients="Bebida gaseificada em lata 350ml (Coca-Cola, Guarana, Sprite ou Fanta)."
+      >
+        <div class="content">
+          <span class="tag">Bebida</span>
+          <h2>Refrigerante Lata</h2>
+          <p class="item-ingredients">Bebida gaseificada em lata 350ml (Coca-Cola, Guarana, Sprite ou Fanta).</p>
+          <div class="price-row">
+            <span class="price">R$ 6,50</span>
+            <button type="button" class="order">Pedir agora</button>
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="item"
+        data-category="sobremesas"
+        data-ingredients="Brownie de chocolate, sorvete de creme e calda de chocolate."
+      >
+        <div class="content">
+          <span class="tag">Sobremesa</span>
+          <h2>Brownie com Sorvete</h2>
+          <p class="item-ingredients">Brownie de chocolate, sorvete de creme e calda de chocolate.</p>
+          <div class="price-row">
+            <span class="price">R$ 18,90</span>
+            <button type="button" class="order">Pedir agora</button>
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="item"
+        data-category="sobremesas"
+        data-ingredients="Leite condensado, ovos, leite e calda de caramelo."
+      >
+        <div class="content">
+          <span class="tag">Sobremesa</span>
+          <h2>Pudim da Casa</h2>
+          <p class="item-ingredients">Leite condensado, ovos, leite e calda de caramelo.</p>
+          <div class="price-row">
+            <span class="price">R$ 12,90</span>
+            <button type="button" class="order">Pedir agora</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="modal-overlay admin-overlay" id="adminCategoryRemoveModal" aria-hidden="true">
+    <div class="modal-card admin-confirm-card" role="dialog" aria-modal="true" aria-labelledby="adminCategoryRemoveTitle">
+      <button type="button" class="modal-close" id="closeAdminCategoryRemoveModal" aria-label="Fechar">&times;</button>
+      <p class="modal-kicker">Seguranca</p>
+      <h2 id="adminCategoryRemoveTitle">Confirmar remocao</h2>
+      <p class="owner-status owner-status-soft" id="adminCategoryRemoveMessage"></p>
+
+      <form id="adminCategoryRemoveForm" class="owner-login">
+        <label class="field">
+          <span>Senha do ADM</span>
+          <input type="password" id="adminCategoryRemovePassword" autocomplete="current-password" required />
+        </label>
+
+        <div class="admin-editor-actions">
+          <button type="button" id="cancelAdminCategoryRemove" class="owner-toggle">Cancelar</button>
+          <button type="submit" class="submit-order">Confirmar remocao</button>
+        </div>
+
+        <p class="owner-error" id="adminCategoryRemoveError" hidden>Senha incorreta.</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay admin-overlay" id="adminOrderRemoveModal" aria-hidden="true">
+    <div class="modal-card admin-confirm-card" role="dialog" aria-modal="true" aria-labelledby="adminOrderRemoveTitle">
+      <p class="modal-kicker">Aviso</p>
+      <h2 id="adminOrderRemoveTitle">Apagar pedido pronto</h2>
+      <p class="owner-status owner-status-soft" id="adminOrderRemoveMessage"></p>
+
+      <form id="adminOrderRemoveForm" class="owner-login">
+        <button type="submit" class="submit-order">Confirmar</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js" defer></script>
+</body>
+</html>

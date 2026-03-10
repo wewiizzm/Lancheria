@@ -1,0 +1,14 @@
+{
+  "name": "cardapio-tendel-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Servidor Node nativo para o cardapio e painel administrativo da Tendel.",
+  "scripts": {
+    "start": "node server/index.js",
+    "local": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
